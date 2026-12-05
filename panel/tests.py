@@ -73,6 +73,30 @@ class PanelTests(TestCase):
         self.assertEqual(record.status, Inspection.Status.NEW)
         self.assertLessEqual(record.created_at, timezone.now())
 
+    def test_creation_checks_lengths_after_uppercasing_identifiers(self):
+        self.client.force_login(self.operator)
+        dashboard = reverse("dashboard")
+        form = self.client.get(dashboard).context["form"]
+        fields = {
+            "policy": "qa-001", "vehicle": "Fikcyjne auto", "registration": "test qa",
+            "duration": 5, "creation_request": form["creation_request"].value(),
+        }
+        initial_count = Inspection.objects.count()
+
+        for field in ("policy", "registration"):
+            with self.subTest(field=field):
+                limit = Inspection._meta.get_field(field).max_length
+                response = self.client.post(dashboard, {**fields, field: "ß" * limit})
+                self.assertTemplateUsed(response, "panel/dashboard.html")
+                self.assertTrue(response.context["form"].has_error(field, "max_length"))
+                self.assertEqual(Inspection.objects.count(), initial_count)
+
+        response = self.client.post(dashboard, {**fields, "policy": "ß" * 20, "registration": "ß" * 10})
+        self.assertTemplateUsed(response, "panel/created.html")
+        inspection = Inspection.objects.get(vehicle=fields["vehicle"])
+        self.assertEqual(inspection.policy, "SS" * 20)
+        self.assertEqual(inspection.registration, "SS" * 10)
+
     def test_share_links_are_unique_and_retries_reuse_the_case(self):
         self.client.force_login(self.operator)
         dashboard = reverse("dashboard")

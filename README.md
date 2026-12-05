@@ -44,6 +44,8 @@ Na liście inspekcji i w szczegółach sprawy etykieta „Wykonana” ma jasnozi
 
 Panel ma logowanie Django, listę fikcyjnych inspekcji, szczegóły sprawy, wyszukiwarkę, filtry, statystyki i formularz dodawania rekordów do lokalnej bazy SQLite. Ekran potwierdzenia udostępnia przycisk „Kopiuj link”. Po ponownym wejściu w szczegóły nowo utworzonej sprawy możesz skopiować lub otworzyć ten sam ważny link. Wcześniejsze sprawy zachowują wydane linki, a w podglądzie tych spraw link jest niedostępny, jeśli baza ma tylko skrót. W lokalnym panelu domyślny termin to pięć dni, a operator może wybrać siedem lub czternaście dni.
 
+Przy tworzeniu inspekcji panel sprawdza limity numeru polisy (40 znaków) i rejestracji (20 znaków) po zamianie na wielkie litery. Jeśli wartość przekracza limit, panel pokazuje błąd przy polu i pozwala poprawić formularz przed utworzeniem sprawy.
+
 Karta „Inspekcje w liczbach” mieści liczniki i oba wykresy w krótszym układzie nad formularzem na szerokim ekranie.
 
 Uruchom w PowerShellu w katalogu projektu:

@@ -44,6 +44,12 @@ class InspectionForm(forms.ModelForm):
         if not self.is_bound:
             self.initial["creation_request"] = signing.dumps(token_urlsafe(32), salt="inspection-create")
 
+    def clean_policy(self):
+        return self.cleaned_data["policy"].upper()
+
+    def clean_registration(self):
+        return self.cleaned_data["registration"].upper()
+
     def clean_creation_request(self):
         try:
             return signing.loads(self.cleaned_data["creation_request"], salt="inspection-create", max_age=86400)
@@ -51,8 +57,6 @@ class InspectionForm(forms.ModelForm):
             raise forms.ValidationError("Formularz wygasł lub jest nieprawidłowy. Otwórz ponownie panel.") from None
 
     def save(self, commit=True):
-        self.instance.policy = self.cleaned_data["policy"].upper()
-        self.instance.registration = self.cleaned_data["registration"].upper()
         self.instance.expires_at = self.instance.created_at + timedelta(days=self.cleaned_data["duration"])
         return super().save(commit)
 

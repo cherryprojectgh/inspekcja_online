@@ -106,6 +106,8 @@ W Chromium przy 390 × 844 px symulowany aparat pozwolił przejść całą ście
 
 ### Demonstracja panelu pracownika
 
+5 grudnia 2026 r. poprawiono walidację numeru polisy i rejestracji po zamianie na wielkie litery. Lokalna próba w Edge na SQLite potwierdziła odrzucenie 40 znaków `ß` w numerze polisy i możliwość zapisania sprawy po poprawieniu pola. Test Django obejmuje oba pola i zapis na granicy limitu.
+
 Polecenie `seed_panel` przygotowuje ważny link uczestnika dla nierozpoczętej sprawy DEMO-01, również jeśli sprawa była już w bazie bez tokenu. Panel pokazuje adres pod terminem ważności. Ponowienie polecenia zachowuje wydany link i termin.
 
 Szczegóły sprawy pokazują zdjęcia klienta w kolejności ujęć. Obrazy są odczytywane z prywatnej bazy przez panel po uwierzytelnieniu pracownika, również po zakończeniu inspekcji.
