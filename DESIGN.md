@@ -145,7 +145,7 @@ Pasek postępu ma 5 px wysokości i towarzyszy mu tekstowy licznik zatwierdzonyc
 
 ### Ujęcie, galeria i zakończenie
 
-Każdy krok pokazuje nazwę, instrukcję i przykład kadru. Kolejność: przód, tył, lewy bok, prawy bok, licznik, VIN, pierwsza i druga strona dowodu rejestracyjnego. Przykłady korzystają z osadzonych materiałów Fotoinspekcji oraz ilustracji VIN użytej w prototypie. Lustrzane odbicie stosuje się do przykładu i zdjęcia demonstracyjnego prawego boku.
+Każdy krok pokazuje nazwę, instrukcję i przykład kadru. Kolejność: przód, tył, lewy bok, prawy bok, licznik, VIN, pierwsza i druga strona dowodu rejestracyjnego.
 
 „Wykonaj zdjęcie” otwiera kontrolkę wyboru obrazu z prośbą o tylny aparat. Klient sprawdza podgląd, może wybrać „Powtórz” albo „Zatwierdź zdjęcie”. Podgląd i miniatury mają bazowe proporcje 4:3 i pokazują cały obraz dzięki `object-fit: contain`. Zdjęcia demonstracyjne mają własną etykietę.
 

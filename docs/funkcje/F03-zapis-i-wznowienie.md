@@ -1,6 +1,6 @@
 # F03 · Zapis, wznowienie i poprawa zdjęć
 
-**Status:** do zrobienia · **Priorytet:** MVP-1 · **Złożoność:** wysoka → Wysoki, ze względu na prywatny magazyn, reguły dostępu i ponawianie zapisów.  
+**Status:** działa lokalnie w SQLite, oczekuje na odbiór z PostgreSQL na Rocky Linux · **Priorytet:** MVP-1 · **Złożoność:** wysoka
 **Zależy od:** F01, F02 · **Źródło:** DEC-1, DEC-2, DEC-5 oraz specyfikacja prototypu US4 i US5.
 
 ## Do przeczytania
@@ -15,7 +15,7 @@ Po powrocie z ważnego linku aplikacja odczytuje akceptację i zapisane ujęcia.
 
 ## Dane
 
-Serwer wiąże jedno aktywne zdjęcie z parą sprawa–typ ujęcia. Przed odczytem pliku sprawdza ważność i przypisanie linku. Przed zapisem sprawdza także akceptację regulaminu i stan otwarty. Zdjęcia są dostępne przez aplikację i prywatny magazyn.
+Serwer wiąże jedno aktywne zdjęcie z parą sprawa–typ ujęcia. Przed odczytem zdjęcia w ścieżce klienta sprawdza ważność i przypisanie linku. Przed zapisem sprawdza także akceptację regulaminu i stan otwarty. W środowisku testowym Django zapisuje zdjęcia w prywatnej bazie PostgreSQL i udostępnia je po sprawdzeniu uprawnień.
 
 ## Kryteria akceptacji
 

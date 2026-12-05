@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!requirements.txt
+!deploy/
+!deploy/requirements.txt
+!manage.py
+!panel/
+!panel/**
+**/__pycache__/
+**/*.pyc
+**/.env*

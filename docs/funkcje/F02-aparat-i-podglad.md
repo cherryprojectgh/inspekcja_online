@@ -1,6 +1,6 @@
 # F02 · Aparat i podgląd ujęcia
 
-**Status:** do zrobienia · **Priorytet:** MVP-1 · **Złożoność:** wysoka → Wysoki, ze względu na obsługę aparatu i różnice między telefonami.  
+**Status:** działa lokalnie, oczekuje na odbiór na telefonach · **Priorytet:** MVP-1 · **Złożoność:** wysoka
 **Zależy od:** F00, F01 · **Źródło:** DEC-2, DEC-3, W1, W2 oraz specyfikacja prototypu US2.
 
 ## Do przeczytania

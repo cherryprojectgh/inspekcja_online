@@ -11,6 +11,14 @@
 
 # Pobrane biblioteki — odtwarza je polecenie instalacji, nie wysyłamy ich
 node_modules/
+.venv/
+.local-deps/
+__pycache__/
+/panel-demo.sqlite3
+/panel-demo.sqlite3-journal
+/panel-demo.sqlite3-wal
+/panel-demo.sqlite3-shm
+/staticfiles/
 
 # Lokalne zrzuty ekranu i wygenerowane dokumenty
 /output/

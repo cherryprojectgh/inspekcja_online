@@ -1,6 +1,6 @@
 # Specyfikacja MVP — Inspekcja online
 
-Wersja 1 · 16 listopada 2026 · Źródła: [brief](../BRIEF.md), [specyfikacja prototypu](../SPECYFIKACJA.md), [prototyp](../index.html), [wytyczne wyglądu](../DESIGN.md), [wyniki testów](wnioski-z-testow.md) i ustalenia z właścicielem projektu.
+Wersja 1 · 16 listopada 2026 · Źródła: [brief](prototyp/brief.md), [specyfikacja prototypu](prototyp/specyfikacja.md), [prototyp](../index.html), [wytyczne wyglądu](../DESIGN.md), [wyniki testów](wnioski-z-testow.md) i ustalenia z właścicielem projektu.
 
 ## 1. Cel i użytkownicy
 
@@ -62,31 +62,31 @@ Kolejność ujęć na E2: przód, tył, lewy bok, prawy bok, licznik, VIN, pierw
 | Sprawa | Akceptacja regulaminu | Pusta do akceptacji. Po jej zapisie stan pozwala wznowić zdjęcia. | Serwer po działaniu użytkownika | Własna sprawa |
 | Sprawa | Stan zakończenia | Otwarta lub zakończona. | Serwer | Własna sprawa |
 | Ujęcie | Sprawa i rodzaj | Wymagana para wskazująca jedną sprawę i jedno z ośmiu ujęć. | Serwer według kroku | Własna sprawa |
-| Ujęcie | Zdjęcie | Wymagany plik i odwołanie do prywatnego magazynu, zapisane po zatwierdzeniu. | Serwer po zatwierdzeniu | Własna sprawa przez aplikację |
+| Ujęcie | Zdjęcie | Dane JPEG zapisane w prywatnej bazie PostgreSQL po zatwierdzeniu. | Serwer po zatwierdzeniu | Własna sprawa przez aplikację |
 
-Sprawa ma od zera do ośmiu zatwierdzonych ujęć. Kolejne zatwierdzenie dla tej samej pary sprawa–rodzaj zastępuje ujęcie po udanym zapisie. Ponowienie żądania po utracie odpowiedzi nie zwiększa licznika. Nieudana podmiana zachowuje poprzednie ujęcie. Podgląd roboczy nie liczy się do kompletu i nie wraca po zamknięciu sesji. Fizyczne czyszczenie rekordów i plików po teście jest zadaniem opiekuna testu. Wygaśnięcie linku zamyka dostęp użytkownika.
+Sprawa ma od zera do ośmiu zatwierdzonych ujęć. Kolejne zatwierdzenie dla tej samej pary sprawa–rodzaj zastępuje ujęcie po udanym zapisie. Ponowienie żądania po utracie odpowiedzi nie zwiększa licznika. Nieudana podmiana zachowuje poprzednie ujęcie. Podgląd roboczy nie liczy się do kompletu i nie wraca po zamknięciu sesji. Po teście opiekun usuwa sprawy wraz ze zdjęciami. Wygaśnięcie linku zamyka dostęp użytkownika.
 
 ## 7. Ochrona danych i bezpieczeństwo
 
 MVP jest przeznaczone do fikcyjnych danych. W zdjęciach testowych używamy oznaczonych rekwizytów VIN-u i dokumentu. Dane na zdjęciach, które mogłyby wskazać rzeczywistą osobę lub pojazd, należy zasłonić albo wykadrować. W produkcji ten sam rodzaj plików może zawierać dane osobowe. Wprowadzenie rzeczywistych spraw wymaga osobnej decyzji o środowisku i obsłudze danych.
 
-Cloudflare obsługuje ruch aplikacji, a Supabase przechowuje fikcyjne dane w PostgreSQL i zdjęcia w prywatnym magazynie. W Fazie A trzeba sprawdzić dostępność usług na koncie testowym, region i warunki. AI nie wchodzi do zakresu MVP.
+Django na Rocky Linux sprawdza dostęp do spraw i zdjęć. Testowy PostgreSQL na tym samym serwerze przechowuje fikcyjne dane i zdjęcia. Dostęp do bazy jest ograniczony do serwera, a zdjęcia udostępnia Django po sprawdzeniu uprawnień. AI nie wchodzi do zakresu MVP.
 
 | ID | Niezmiennik | Jak sprawdzić |
 | --- | --- | --- |
 | N1 | Ważny link daje dostęp tylko do jednej sprawy. Kontrolę wykonuje serwer przy odczycie i zapisie. | Użyć dwóch fikcyjnych spraw i sprawdzić odmowę dostępu do drugiej, w tym do jej zdjęć. |
 | N2 | Od chwili wygaśnięcia serwer odrzuca dalsze odczyty sprawy i plików oraz zapisy. | Otworzyć już wygasłą sprawę i wykonać operację w sesji rozpoczętej przed wygaśnięciem. |
 | N3 | Zapis zdjęć wymaga akceptacji regulaminu i otwartej sprawy. Zakończenie wymaga ośmiu zapisanych ujęć. | Sprawdzić odmowę zapisu bez akceptacji i po zakończeniu oraz odmowę zakończenia przy 7/8. |
-| N4 | Zdjęcia są prywatne, a logi nie zawierają zdjęć, pełnych linków do spraw ani kluczy. | Sprawdzić konfigurację magazynu i logi po udanej operacji i błędzie. |
+| N4 | Zdjęcia są prywatne, a logi nie zawierają zdjęć, pełnych linków do spraw ani kluczy. | Sprawdzić dostępność bazy wyłącznie z serwera, odmowę odczytu zdjęcia bez uprawnień oraz logi po udanej operacji i błędzie. |
 | N5 | Interfejs dodaje zdjęcie tylko przez aparat w bieżącym kroku. | Na iPhonie i Samsungu sprawdzić zrobienie i powtórzenie zdjęcia, anulowanie oraz odmowę dostępu do aparatu. W żadnej ścieżce nie pojawia się wybór zdjęcia z galerii. |
 
 Każdy z ważnym linkiem może wejść do sprawy, jeśli link zostanie przekazany dalej. Kryterium N5 dotyczy ścieżki w obsługiwanej przeglądarce. Wiarygodność materiału dowodowego i sposób potwierdzania pochodzenia zdjęcia w procesie produkcyjnym wymagają osobnego ustalenia.
 
 ## 8. Kierunek techniczny
 
-Cloudflare Workers jest proponowanym miejscem uruchomienia interfejsu i obsługi spraw. Na potrzeby MVP kierunek to PostgreSQL w Supabase i prywatny Supabase Storage. Właściciel wskazał, że firma nie akceptuje Supabase w produkcji. Produkcyjny dostawca PostgreSQL pozostaje do wyboru. Azure jest jedną z opcji.
+Środowisko testowe uruchomimy na istniejącym serwerze Rocky Linux. Jedna aplikacja Django obsłuży interfejs klienta i API pod wspólnym adresem HTTPS udostępnionym przez Cloudflare Tunnel. Django połączy się bezpośrednio z osobną bazą testową PostgreSQL na tym samym serwerze. Baza przechowa sprawy i zdjęcia. Środowisko do rzeczywistych spraw wymaga odrębnej decyzji właściciela. Szczegóły opisuje [plan techniczny](plan.md#aplikacja-i-środowisko).
 
-W Fazie A ustalić sposób dostępu do bazy i magazynu, rozdzielając obsługę rekordów od plików, sposób przygotowania spraw i sprzątania zdjęć oraz sposób wygasania dostępu do plików. Zaplanować zmiany schematu bazy, limity walidacji zdjęć i obsługę nieudanych zapisów. Sprawdzić dostęp do aparatu przez HTTPS na fizycznym iPhonie z Safari i Samsungu z Chrome przed pracą nad resztą ścieżki zdjęć. Daty i treść ekranu są w języku polskim.
+W F00 zweryfikować połączenie z bazą, zapis i odczyt zdjęcia oraz odmowę odczytu bez uprawnień. Zaplanować przygotowanie i usuwanie spraw testowych, wygasanie dostępu, migracje bazy, limity zdjęć i obsługę nieudanych zapisów. Sprawdzić dostęp do aparatu przez HTTPS na fizycznym iPhonie z Safari i Samsungu z Chrome przed pracą nad resztą ścieżki zdjęć. Daty i treść ekranu są w języku polskim.
 
 ## 9. Wymagania ogólne
 
@@ -109,10 +109,11 @@ Podczas zapisu ekran pokazuje, że operacja trwa. Awaria połączenia kończy si
 - DEC-1. MVP obsługuje fikcyjne sprawy, a odbiór obejmuje ścieżkę od otwarcia linku do zakończenia. Źródło: właściciel i zatwierdzony zakres.
 - DEC-2. Zdjęcia są robione w bieżącym kroku. Import zdjęć z galerii lub pliku jest poza zakresem i nie jest ścieżką awaryjną. Źródło: właściciel.
 - DEC-3. Testy na fizycznym iPhonie i Samsungu. Źródło: właściciel.
-- DEC-4. Supabase można wykorzystać w teście. Firma właściciela nie dopuszcza go w produkcji. Dostawca produkcyjnego PostgreSQL pozostaje otwarty. Źródło: właściciel.
+- DEC-4. Produkcyjne środowisko bazy i zdjęć wymaga akceptacji firmy. Firma wyklucza Supabase w produkcji. Źródło: właściciel.
 - DEC-5. Ważność linku przez pięć dni i brak dodatkowego kodu SMS. Źródło: specyfikacja prototypu i zatwierdzony zakres MVP.
+- DEC-6. Testowe Django uruchomimy na istniejącym serwerze Rocky Linux, pod adresem HTTPS udostępnionym przez Cloudflare Tunnel. Django połączy się bezpośrednio z wydzieloną bazą PostgreSQL na tym samym serwerze. Zdjęcia testowe będą przechowywane w tej bazie. Źródło: właściciel, 1 grudnia 2026.
 - A1. Budżet 24–27 godzin zakłada 3–4 godziny łącznie na weekend. Nakład zweryfikuje plan techniczny.
-- A2. Cloudflare Workers i prywatny Supabase Storage to proponowany kierunek wykonania testowej wersji. Sposób ich użycia zweryfikuje Faza A.
+- A2. F00 zweryfikuje wdrożenie Django na Rocky Linux, dostęp przez HTTPS oraz zapis i odczyt danych i zdjęć w PostgreSQL.
 - A3. Do testu używamy regulaminu oznaczonego jako przykładowy oraz przygotowanego arkusza z fikcyjnym VIN-em i kartami dowodu. Opiekun usuwa sprawy i pliki po zakończeniu prób.
 
 ## 12. Pytania otwarte i ryzyka
@@ -132,4 +133,4 @@ Przed testami właściciel przygotowuje oba telefony, arkusz rekwizytów i dost�
 2. **Faza B.** „Zbuduj kolejną kartę według `docs/plan.md` i jej kryteriów. Użyj fikcyjnych spraw. Odnotuj wynik w planie i README.”
 3. **Faza C.** „Sprawdź kryteria i niezmienniki z kart oraz odbiór całej ścieżki na obu telefonach. Zapisz wyniki wraz z wersjami systemów i przeglądarek.”
 
-Główne materiały: `BRIEF.md`, `SPECYFIKACJA.md`, `DESIGN.md` i `index.html`. Pakiet do budowy: niniejsza specyfikacja, karty w `docs/funkcje/`, wnioski z testu w `docs/wnioski-z-testow.md` oraz `AGENTS.md` i `README.md`. Plan techniczny powstanie w Fazie A.
+Główne materiały: [brief prototypu](prototyp/brief.md), [specyfikacja prototypu](prototyp/specyfikacja.md), [wytyczne wyglądu](../DESIGN.md) i [prototyp](../index.html). Pakiet do budowy: niniejsza specyfikacja, karty w `docs/funkcje/`, wnioski z testu w `docs/wnioski-z-testow.md` oraz `AGENTS.md` i `README.md`. Plan techniczny powstanie w Fazie A.

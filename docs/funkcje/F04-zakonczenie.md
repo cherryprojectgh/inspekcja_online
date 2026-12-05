@@ -1,6 +1,6 @@
 # F04 · Zakończenie i odbiór ścieżki
 
-**Status:** do zrobienia · **Priorytet:** MVP-1 · **Złożoność:** średnia → Średni, ponieważ karta używa istniejących reguł dostępu i zapisuje jeden stan końcowy.  
+**Status:** działa lokalnie, oczekuje na odbiór ścieżki na telefonach · **Priorytet:** MVP-1 · **Złożoność:** średnia
 **Zależy od:** F03 · **Źródło:** DEC-1, DEC-3, DEC-5 oraz specyfikacja prototypu US6.
 
 ## Do przeczytania
@@ -24,7 +24,7 @@ Odczyt stanu sprawy i kompletu ujęć, zapis stanu zakończenia. Ponowienie tego
 
 ## Błędy, ochrona danych i granice karty
 
-Przy nieudanym zakończeniu ekran zachowuje komplet i umożliwia ponowienie. Używaj fikcyjnych spraw i rekwizytów, bez materiałów z rzeczywistych oględzin. Karta nie przekazuje zdjęć do panelu pracownika i nie uruchamia automatycznej oceny.
+Przy nieudanym zakończeniu ekran zachowuje komplet i umożliwia ponowienie. Używaj fikcyjnych spraw i rekwizytów, bez materiałów z rzeczywistych oględzin. Lokalny panel pracownika ma osobny, chroniony podgląd zapisanych zdjęć.
 
 ## Sprawdzenie ręczne
 

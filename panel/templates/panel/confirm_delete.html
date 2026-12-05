@@ -1,0 +1,16 @@
+{% extends "panel/base.html" %}
+{% block title %}Usuń inspekcję{% endblock %}
+{% block content %}
+{% include "panel/header.html" %}
+<main class="detail card">
+  <h1>Potwierdź usunięcie inspekcji</h1>
+  <p><strong>{{ inspection.policy }}</strong> · {{ inspection.vehicle }} · {{ inspection.registration }}</p>
+  <p class="alert delete-warning" id="delete-warning"><strong>Tej operacji nie można cofnąć.</strong> Inspekcja i wszystkie zapisane zdjęcia zostaną trwale usunięte.</p>
+  {% for message in messages %}<p class="alert delete-warning" role="alert">{{ message }}</p>{% endfor %}
+  <form class="delete-actions" method="post" action="{% url 'inspection_delete' inspection.pk %}" aria-describedby="delete-warning">
+    {% csrf_token %}
+    <a href="{% url 'inspection_detail' inspection.pk %}">Anuluj</a>
+    <button class="primary" type="submit">Usuń inspekcję</button>
+  </form>
+</main>
+{% endblock %}

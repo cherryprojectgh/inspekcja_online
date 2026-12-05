@@ -1,0 +1,45 @@
+{% extends "panel/base.html" %}
+{% block title %}Inspekcja {{ inspection.policy }}{% endblock %}
+{% block content %}
+{% include "panel/header.html" %}
+<main class="detail card">
+  <div class="detail-actions">
+    <a href="{% url 'dashboard' %}">Wróć do listy inspekcji</a>
+    <a class="delete-link" href="{% url 'inspection_delete' inspection.pk %}">Usuń inspekcję</a>
+  </div>
+  <h1>{{ inspection.policy }}</h1>
+  <p>{{ inspection.vehicle }} · {{ inspection.registration }}</p>
+  <dl>
+    <div><dt>Status</dt><dd><span class="status status--{{ inspection.current_status }}">{{ inspection.status_label }}</span></dd></div>
+    <div><dt>Zdjęcia</dt><dd>{{ inspection.photos }}/8</dd></div>
+    <div><dt>Data utworzenia</dt><dd>{{ inspection.created_at|date:"d.m.Y, H:i" }}</dd></div>
+    <div><dt>{% if inspection.closed_at %}Zamknięcie{% else %}Termin ważności{% endif %}</dt><dd>{{ inspection.end_at|date:"d.m.Y, H:i" }}</dd></div>
+  </dl>
+  {% if inspection_url %}
+    {% include "panel/share_link.html" %}
+    <p><a href="{{ inspection_url }}" target="_blank" rel="noopener noreferrer">Otwórz link do inspekcji</a></p>
+  {% elif link_expired %}
+    <p>Link do inspekcji wygasł.</p>
+  {% else %}
+    <p>Link do inspekcji jest niedostępny w podglądzie.</p>
+  {% endif %}
+  <section class="inspection-photos" aria-labelledby="inspection-photos-title">
+    <h2 id="inspection-photos-title">Zdjęcia klienta</h2>
+    {% if photos %}
+      <ul class="inspection-gallery">
+        {% for slot, title in photos %}
+          {% url 'inspection_photo' inspection.pk slot as photo_url %}
+          <li>
+            <a href="{{ photo_url }}" target="_blank" rel="noopener noreferrer" aria-label="Otwórz ujęcie {{ title }}">
+              <img src="{{ photo_url }}" alt="" loading="lazy" decoding="async">
+              <span>{{ title }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Brak zapisanych zdjęć w tej sprawie.</p>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

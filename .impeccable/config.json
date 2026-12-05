@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          "panel/static/panel/panel.css"
+        ],
+        "createdAt": "2026-11-22T11:55:55.556Z",
+        "reason": "Decyzja projektowa: DESIGN.md określa Plus Jakarta Sans jako krój Inspekcji online. Trzy deklaracje stosują go w różnych wagach, zachowując spójność panelu z prototypem."
+      }
+    ]
+  }
+}

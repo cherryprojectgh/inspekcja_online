@@ -1,0 +1,38 @@
+x-django: &django
+  image: inspekcja-online-test
+  build: .
+  environment:
+    DJANGO_DEBUG: "0"
+    DJANGO_SETTINGS_MODULE: panel.rocky_settings
+    DJANGO_ALLOWED_HOSTS: insptst.cherrypro.pl
+    DJANGO_POSTGRES_HOST: pg-platform
+    DJANGO_POSTGRES_DB: inspekcja_online_test
+    DJANGO_POSTGRES_SSLMODE: disable
+    SUPABASE_STORAGE_URL: ""
+  networks:
+    - project-databases
+  read_only: true
+  tmpfs:
+    - /tmp
+
+services:
+  web:
+    <<: *django
+    env_file: .env.rocky
+    ports:
+      - "127.0.0.1:8090:8000"
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+  migrate:
+    <<: *django
+    profiles:
+      - maintenance
+    env_file: .env.rocky-migrate
+    command: ["python", "manage.py", "migrate", "--noinput"]
+
+networks:
+  project-databases:
+    external: true

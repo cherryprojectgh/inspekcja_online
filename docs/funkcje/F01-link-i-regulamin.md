@@ -1,6 +1,6 @@
 # F01 · Link i regulamin
 
-**Status:** do zrobienia · **Priorytet:** MVP-1 · **Złożoność:** wysoka → Wysoki, ponieważ karta wprowadza reguły dostępu do spraw.  
+**Status:** w trakcie · **Priorytet:** MVP-1 · **Złożoność:** wysoka
 **Zależy od:** F00 · **Źródło:** DEC-1, DEC-5, A3, specyfikacja prototypu US1 i US5.
 
 ## Do przeczytania
@@ -27,6 +27,8 @@ Odczyt: przypisanie linku, dane pojazdu, termin, akceptacja i stan sprawy. Zapis
 ## Błędy, ochrona danych i granice karty
 
 E5 pokazuje brak dostępu bez ujawniania danych sprawy. Nie zapisuj pełnych linków w logach. Karta nie obejmuje automatycznego tworzenia i wysyłki linków ani dodatkowego logowania.
+
+Lokalna demonstracja panelu obejmuje wydanie linku po utworzeniu sprawy. Lokalnie działa zapis wersji i daty akceptacji oraz wznowienie po ponownym otwarciu zaakceptowanej sprawy. Odbiór w środowisku testowym pozostaje otwarty.
 
 ## Sprawdzenie ręczne
 

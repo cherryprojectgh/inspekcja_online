@@ -1,0 +1,87 @@
+{% extends "panel/base.html" %}
+{% load static %}
+{% block title %}Inspekcja pojazdu{% endblock %}
+{% block content %}
+<main class="card participant" data-participant-inspection="{% url 'participant_inspection_data' %}"
+  data-accept-url="{% url 'participant_accept' %}" data-finish-url="{% url 'participant_finish' %}"
+  data-example-root="{% static 'panel/framing/' %}" data-terms-version="{{ terms_version }}">
+  <header class="wordmark participant-brand">
+    <img src="{% static 'panel/inspekcja-logo.png' %}" width="40" height="40" alt="">
+    <span>Inspekcja online</span>
+  </header>
+  <aside class="participant-vehicle" data-vehicle-card hidden>
+    <strong data-inspection-vehicle></strong>
+    <span data-inspection-registration></span>
+    <span>Ważność: <time data-inspection-expiry></time></span>
+  </aside>
+  <h1 data-unavailable tabindex="-1" hidden>Link niedostępny</h1>
+  <p class="participant-message" role="status" data-message hidden></p>
+  <noscript><p>Włącz JavaScript, aby otworzyć link do inspekcji.</p></noscript>
+
+  <section class="participant-section" data-welcome hidden>
+    <h1 tabindex="-1">Przygotuj się do oględzin</h1>
+    <p>Zaparkuj pojazd w jasnym, bezpiecznym miejscu. Przygotuj testowy dowód rejestracyjny.</p>
+    <img class="participant-example" src="{% static 'panel/framing/welcome.webp' %}" alt="">
+    <h2>Co sfotografujesz</h2>
+    <ul>
+      <li>Przód, tył i oba boki pojazdu</li>
+      <li>Licznik i numer VIN</li>
+      <li>Obie strony testowego dowodu rejestracyjnego</li>
+    </ul>
+    <details class="participant-terms">
+      <summary>Przeczytaj regulamin testowy</summary>
+      <ol>
+        <li>Wykonaj osiem ujęć aparatem zgodnie z instrukcjami.</li>
+        <li>W teście używaj fikcyjnych danych i oznaczonych wzorów VIN-u oraz dokumentu.</li>
+        <li>Zatwierdzone zdjęcia zapisujemy w sprawie. Do czasu wygaśnięcia linku możesz wrócić do zapisanych ujęć i dokończyć oględziny.</li>
+        <li>Po zakończeniu oględzin link prowadzi do potwierdzenia.</li>
+      </ol>
+    </details>
+    <form class="participant-section" data-terms-form>
+      <label class="participant-consent"><input type="checkbox" required> Akceptuję regulamin testowy.</label>
+      <button class="primary" type="submit" disabled>Rozpocznij zdjęcia</button>
+    </form>
+  </section>
+
+  <section class="participant-section participant-capture" data-capture hidden>
+    <div class="participant-progress">
+      <span data-step></span>
+      <strong data-progress-count></strong>
+      <progress max="8" value="0" aria-label="Zatwierdzone zdjęcia"></progress>
+    </div>
+    <h1 data-shot-title tabindex="-1"></h1>
+    <p data-shot-tip></p>
+    <div class="participant-media">
+      <img data-example class="participant-example" src="{% static 'panel/framing/car-front.webp' %}" alt="">
+      <video data-video playsinline autoplay muted hidden></video>
+      <div data-preview hidden></div>
+    </div>
+    <p class="participant-hint" data-shot-hint></p>
+    <div class="camera-dock">
+      <p class="participant-message" role="status" data-camera-message hidden></p>
+      <div class="camera-actions">
+        <button type="button" class="primary" data-open-camera>Zrób zdjęcie</button>
+        <button type="button" class="primary" data-camera-frame hidden>Zrób zdjęcie</button>
+        <button type="button" class="secondary" data-cancel-camera hidden>Anuluj</button>
+        <button type="button" class="primary" data-save-photo hidden>Zatwierdź zdjęcie</button>
+        <button type="button" class="secondary" data-retake hidden>Powtórz</button>
+        <button type="button" class="secondary" data-back-to-review hidden>Wróć do podsumowania</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="participant-section" data-review hidden>
+    <h1 tabindex="-1">Osiem zdjęć. Komplet.</h1>
+    <p>Sprawdź zdjęcia. Wybierz ujęcie, jeśli chcesz je poprawić.</p>
+    <div class="participant-gallery" data-gallery></div>
+    <button class="primary" type="button" data-finish>Zakończ</button>
+  </section>
+
+  <section class="participant-section" data-complete hidden>
+    <h1 tabindex="-1">Inspekcja zakończona</h1>
+    <p>Osiem zdjęć zostało zapisanych. Możesz zamknąć tę stronę.</p>
+  </section>
+</main>
+{{ shots|json_script:"inspection-shots" }}
+<script src="{% static 'panel/participant.js' %}?v=3" defer></script>
+{% endblock %}

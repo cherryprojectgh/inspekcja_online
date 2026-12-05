@@ -1,0 +1,13 @@
+{% extends "panel/base.html" %}
+{% block title %}Link do inspekcji{% endblock %}
+{% block content %}
+{% include "panel/header.html" %}
+<main class="detail card">
+  <a href="{% url 'dashboard' %}">Wróć do listy inspekcji</a>
+  <h1>Inspekcja utworzona</h1>
+  <p>{{ inspection.policy }} · {{ inspection.vehicle }} · {{ inspection.registration }}</p>
+  <p>Link jest ważny do {{ inspection.expires_at|date:"d.m.Y, H:i" }}.</p>
+  {% include "panel/share_link.html" %}
+  <p><a href="{% url 'inspection_detail' inspection.pk %}">Zobacz szczegóły inspekcji</a></p>
+</main>
+{% endblock %}

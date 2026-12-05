@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 440 300">
+        <defs>
+          <linearGradient id="document-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e4e8ee"/></linearGradient>
+          <filter id="document-shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1f2940" flood-opacity=".12"/></filter>
+        </defs>
+        <g transform="rotate(-4 220 150)" filter="url(#document-shadow)">
+          <rect x="64" y="52" width="312" height="196" rx="12" fill="url(#document-paper)" stroke="#d4dce4"/>
+          <path d="M78 52h284a14 14 0 0 1 14 14v25H64V66a14 14 0 0 1 14-14Z" fill="#efe7f6"/>
+          <circle cx="86" cy="72" r="6" fill="#a50e7d" opacity=".5"/>
+          <path d="M105 72h100" stroke="#a5adba" stroke-width="5" stroke-linecap="round"/>
+
+          <g fill="#d0d7df"><rect x="85" y="112" width="76" height="46" rx="5"/><rect x="182" y="112" width="76" height="46" rx="5"/><rect x="279" y="112" width="76" height="46" rx="5"/></g>
+          <g stroke="#afb8c4" stroke-width="5" stroke-linecap="round"><path d="M85 179h75m22 0h75m22 0h75M85 198h75m22 0h75m22 0h75M85 217h75m22 0h75m22 0h75"/></g>
+
+          <path d="M171 105v125" stroke="#d6dde5" stroke-dasharray="3 5"/>
+        </g>
+      </svg>

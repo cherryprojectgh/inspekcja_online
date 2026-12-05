@@ -1,0 +1,117 @@
+{% extends "panel/base.html" %}
+{% load l10n %}
+{% block title %}Sprawy{% endblock %}
+{% block content %}
+{% include "panel/header.html" %}
+<main class="dashboard">
+  <section class="card cases" aria-label="Przegląd inspekcji">
+    {% for message in messages %}<p class="success" role="status">{{ message }}</p>{% endfor %}
+    <form class="search-form" method="get" action="{% url 'dashboard' %}">
+      <label for="search">Wyszukaj po numerze polisy lub rejestracji</label>
+      {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+      <input type="hidden" name="basis" value="{{ basis }}">
+      <input type="hidden" name="date" value="{{ date }}">
+      <input type="hidden" name="period" value="{{ period }}">
+      <div class="search-row">
+        <input type="search" id="search" name="q" value="{{ q }}" maxlength="100" placeholder="Np. DEMO-01 lub TEST 01">
+        <button class="primary" type="submit">Szukaj</button>
+      </div>
+    </form>
+    <nav class="pills status-filters" aria-label="Filtr statusu">
+      {% for value, label in status_options %}
+        {% if forloop.last %}<div class="status-filter-end">{% endif %}
+        <a href="{% querystring status=value %}" {% if status == value %}aria-current="true"{% endif %}>{{ label }}</a>
+        {% if forloop.last %}
+          <span class="result-count">{{ inspections|length }} / maks. {{ max_rows }}</span>
+        </div>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    <div class="date-filters">
+      <nav class="segmented date-basis" aria-label="Rodzaj daty" data-date-basis="{{ basis }}">
+        <span class="date-basis-indicator" aria-hidden="true"></span>
+        <a href="{% querystring basis='created' %}" data-basis="created" {% if basis == "created" %}aria-current="true"{% endif %}>Utworzenie</a>
+        <a href="{% querystring basis='closed' %}" data-basis="closed" {% if basis == "closed" %}aria-current="true"{% endif %}>Zamknięcie</a>
+      </nav>
+      <nav class="pills" aria-label="Zakres dat">
+        {% for value, label in date_options %}
+          <a href="{% querystring date=value %}" {% if date == value %}aria-current="true"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+    {% if inspections %}
+      <div class="table-wrap" role="region" aria-label="Lista inspekcji" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Polisa / pojazd</th><th scope="col">Zdjęcia</th><th scope="col">Status</th><th scope="col">Data utworzenia</th><th scope="col">Zamknięcie / wygaśnięcie</th></tr></thead>
+          <tbody>
+            {% for row in inspections %}
+              <tr>
+                <th scope="row"><a href="{% url 'inspection_detail' row.pk %}">{{ row.policy }}</a><small>{{ row.vehicle }} · {{ row.registration }}</small></th>
+                <td class="photos"><strong>{{ row.photos }}</strong>/8</td>
+                <td><span class="status status--{{ row.current_status }}">{{ row.status_label }}</span></td>
+                <td><time datetime="{{ row.created_at|date:'c' }}">{{ row.created_at|date:"d.m.Y" }}</time><small>Utworzenie sprawy</small></td>
+                <td><time datetime="{{ row.end_at|date:'c' }}">{{ row.end_at|date:"d.m.Y" }}</time><small>{% if row.closed_at %}Wykonanie inspekcji{% else %}Termin ważności{% endif %}</small></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty">
+        <p><strong>Brak inspekcji do wyświetlenia.</strong></p>
+        {% if q or status or date %}<a href="{% url 'dashboard' %}">Wyczyść filtry</a>{% else %}<p>Dodaj inspekcję, aby zobaczyć ją na liście.</p>{% endif %}
+      </div>
+    {% endif %}
+  </section>
+  <aside class="dashboard-side" aria-label="Statystyki i tworzenie sprawy">
+    <section class="stats" aria-labelledby="stats-title">
+      <div class="card-heading">
+        <div><h2 id="stats-title">Inspekcje w liczbach</h2><p class="stats-range">{{ stats.start|date:"d.m" }}{% if stats.start != stats.end %}–{{ stats.end|date:"d.m" }}{% endif %}.{{ stats.end|date:"Y" }} · według daty utworzenia</p></div>
+        <span class="chart-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18M6 16v-4m6 4V5m6 11V9"/></svg></span>
+      </div>
+      <nav class="segmented" aria-label="Okres statystyk">
+        {% for value, label in period_options %}
+          <a href="{% querystring period=value %}" {% if period == value %}aria-current="true"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <dl class="metrics">
+        {% for label, count in stats.metrics %}<div><dt>{{ label }}</dt><dd>{{ count }}</dd></div>{% endfor %}
+      </dl>
+      <div class="chart">
+        <div class="chart-heading"><h3>Nowe inspekcje</h3><span>Szczyt: {{ stats.peak }}</span></div>
+        <ul class="bars">
+          {% for label, count, height in stats.bars %}
+            <li><span class="bar-track" aria-hidden="true"><span style="--height:{{ height }}%"></span></span><span aria-label="{{ label }}, liczba inspekcji: {{ count }}" title="{{ label }}: {{ count }}">{{ label }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="status-chart">
+        <h3>Podział według statusu</h3>
+        <div class="status-strip" aria-hidden="true">
+          {% for value, label, count, width in stats.statuses %}{% if count %}<span class="color-{{ value }}" style="width:{{ width|unlocalize }}%"></span>{% endif %}{% endfor %}
+        </div>
+        <ul class="status-legend">
+          {% for value, label, count, width in stats.statuses %}<li><i class="color-{{ value }}"></i><span>{{ label }}</span><strong>{{ count }}</strong></li>{% endfor %}
+        </ul>
+      </div>
+    </section>
+    <section class="card create" aria-labelledby="create-title">
+      <h2 id="create-title">Nowa inspekcja</h2>
+      <p>Dodaj sprawę i ustaw termin ważności.</p>
+      <form method="post" action="{% url 'dashboard' %}#create-title">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {{ form.creation_request.errors }}
+        {{ form.creation_request }}
+        {% for field in form.visible_fields %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}{{ field.errors }}
+          </div>
+        {% endfor %}
+        <button class="primary" type="submit">Utwórz inspekcję</button>
+      </form>
+    </section>
+  </aside>
+</main>
+{% endblock %}
