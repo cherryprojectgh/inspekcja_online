@@ -1,0 +1,7 @@
+[
+  {"sprawa": "PR1-001", "marka": "Toyota", "model": "Corolla", "rejestracja": "TEST 01", "zdjecia": 3, "wiek_sprawy_w_dniach": 1},
+  {"sprawa": "PR1-002", "marka": "Škoda", "model": "Octavia", "rejestracja": "TEST 02", "zdjecia": 4, "wiek_sprawy_w_dniach": 2},
+  {"sprawa": "PR1-003", "marka": "Volkswagen", "model": "Golf", "rejestracja": "TEST 03", "zdjecia": 0, "wiek_sprawy_w_dniach": 0},
+  {"sprawa": "PR1-004", "marka": "Opel", "model": "Astra", "rejestracja": "TEST 04", "zdjecia": 8, "wiek_sprawy_w_dniach": 2},
+  {"sprawa": "PR1-005", "marka": "Ford", "model": "Focus", "rejestracja": "TEST 05", "zdjecia": 0, "wiek_sprawy_w_dniach": 9}
+]
