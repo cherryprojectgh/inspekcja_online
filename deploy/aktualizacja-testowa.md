@@ -1,10 +1,10 @@
 # Automatyczna aktualizacja środowiska testowego
 
-Push do `master` uruchamia [testy i publikację obrazu](../.github/workflows/test-deploy.yml). Obraz `ghcr.io/cherryprojectgh/inspekcja-online-test` ma tag commita oraz `test`. Timer na Rocky Linux sprawdza tag `test` co dwie minuty i porównuje identyfikator obrazu z obrazem działającego kontenera. Gdy wersja się zmieni, uruchamia migracje kontenerem z tej samej wersji i sprawdza odpowiedź HTTP 200 na ekranie logowania.
+Push do `master` uruchamia [testy Django i budowę obrazu](../.github/workflows/test-deploy.yml). Co dwie minuty timer na Rocky Linux sprawdza wynik najnowszego uruchomienia. Jeśli workflow zakończył się sukcesem, serwer pobiera wskazany commit z publicznego repozytorium i buduje obraz oznaczony jego identyfikatorem. Następnie wykonuje migracje i sprawdza odpowiedź HTTP 200 na ekranie logowania.
 
 ## Uruchomienie na Rocky Linux
 
-1. Poczekaj na udaną publikację obrazu w GitHub Actions. Dla prywatnego pakietu zaloguj konto administracyjne Dockera na serwerze do `ghcr.io` przy użyciu tokenu GitHub z `read:packages` i dostępem do pakietu. Wprowadź token w interaktywnym `sudo docker login ghcr.io -u LOGIN_GITHUB`.
+1. Sprawdź, czy serwer ma `python3`, `curl`, `tar` i Docker Compose oraz czy najnowsze uruchomienie workflow w GitHub Actions zakończyło się sukcesem. Serwer odczytuje wyniki publicznego repozytorium i pobiera archiwum kodu bez tokenu GitHub.
 2. Prześlij `compose.yaml` i katalog `deploy/` na Rocky. Poniższe polecenia uruchom z przesłanego katalogu. Zmienna `existing` wskazuje dotychczasowe wdrożenie. Konfiguracja timera trafia do katalogu zapisywalnego przez administratora. Przy zmianie poświadczeń aplikacji zaktualizuj tam oba pliki środowiska.
 
    ```bash

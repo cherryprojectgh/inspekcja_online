@@ -100,7 +100,7 @@ Dodano trasę `insptst.cherrypro.pl` i rekord DNS w Cloudflare. Sprawdzono przek
 
 ### Automatyczne wdrażanie środowiska testowego
 
-Przygotowano workflow publikujący obraz testowy w GHCR po zaliczeniu testów na `master` oraz timer Rocky Linux, który pobiera obraz, wykonuje migracje i sprawdza ekran logowania po podmianie kontenera. Do odbioru pozostaje uruchomienie timera na serwerze i obserwacja pierwszego wdrożenia od publikacji obrazu do odpowiedzi HTTPS. [Instrukcja uruchomienia](../deploy/aktualizacja-testowa.md)
+Na GitHubie skonfigurowano testy i budowę obrazu po `push` do `master`. Timer Rocky Linux sprawdza wynik workflow, buduje obraz z zatwierdzonego przez CI commita, wykonuje migracje i sprawdza ekran logowania po podmianie kontenera. GHCR odrzucił publikację obrazu, dlatego kompilacja wdrożeniowa odbywa się na Rocky. Instalacja timera wymaga `sudo` i pierwszej próby wdrożenia przez HTTPS. [Instrukcja uruchomienia](../deploy/aktualizacja-testowa.md)
 
 ### Lokalna ścieżka klienta
 
