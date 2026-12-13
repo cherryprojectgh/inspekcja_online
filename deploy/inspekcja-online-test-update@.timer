@@ -1,0 +1,9 @@
+[Unit]
+Description=Sprawdzanie nowej wersji testowej Inspekcji online co dwie minuty
+
+[Timer]
+OnCalendar=*-*-* *:0/2:00
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

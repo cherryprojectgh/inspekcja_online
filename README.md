@@ -83,6 +83,8 @@ Skrypt buduje obraz, zakłada bazę `inspekcja_online_test` i osobne role do mig
 
 Po sprawdzeniu usługi lokalnej dodaj do istniejącego tunelu trasę z `insptst.cherrypro.pl` na `http://127.0.0.1:8090`. Łącze z Cloudflare do aplikacji kończy się na lokalnym porcie HTTP. Aplikacja używa otrzymanego od Cloudflare `X-Forwarded-Proto` do obsługi przekierowań i adresów HTTPS. Sprawdź logowanie, dostęp do stylów, zapis zdjęcia, odmowę odczytu zdjęcia innej sprawy i brak cache dla danych spraw. [Karta F00](docs/funkcje/F00-fundament.md) · [Plan wdrożenia](docs/plan.md#wdrożenie-testowe-na-rocky-linux--1-grudnia-2026)
 
+Po włączeniu [automatycznego wdrażania](deploy/aktualizacja-testowa.md) zmiany w `master` trafiają na środowisko testowe po zaliczeniu testów Django i pobraniu obrazu przez timer na Rocky Linux. Status uruchomienia opisuje [plan](docs/plan.md#automatyczne-wdrażanie-środowiska-testowego).
+
 Linki do prób klienta utwórz w panelu. Po testach usuń fikcyjne sprawy przez panel. Usunięcie obejmuje zdjęcia i rejestr zapisów. Jeśli pojawi się błąd, sprawdź stan sprawy przed ponowieniem. Kopie bazy podlegają retencji kopii zapasowych.
 
 ### Próba aparatu przez HTTPS

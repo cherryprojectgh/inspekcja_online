@@ -1,0 +1,11 @@
+[Unit]
+Description=Aktualizacja środowiska testowego Inspekcji online
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%f
+StateDirectory=inspekcja-online-test-update
+ExecStart=/usr/local/sbin/inspekcja-online-test-update

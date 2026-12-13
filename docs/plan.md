@@ -98,6 +98,10 @@ Pierwsze uruchomienie utworzyło bazę i role. Kontener migracyjny zatrzymał si
 
 Dodano trasę `insptst.cherrypro.pl` i rekord DNS w Cloudflare. Sprawdzono przekierowanie HTTP do HTTPS, ekran logowania, ekran klienta i arkusz stylów. API odrzuca odczyt sprawy i zdjęcia bez ważnego linku, a te odpowiedzi mają nagłówek `Cache-Control: no-store`. Do odbioru pozostają logowanie kontem testowym, zapis i odczyt zdjęcia w PostgreSQL, próba dostępu do zdjęcia innej sprawy, kontrola logów po tych operacjach oraz próby na iPhonie i Samsungu.
 
+### Automatyczne wdrażanie środowiska testowego
+
+Przygotowano workflow publikujący obraz testowy w GHCR po zaliczeniu testów na `master` oraz timer Rocky Linux, który pobiera obraz, wykonuje migracje i sprawdza ekran logowania po podmianie kontenera. Do odbioru pozostaje uruchomienie timera na serwerze i obserwacja pierwszego wdrożenia od publikacji obrazu do odpowiedzi HTTPS. [Instrukcja uruchomienia](../deploy/aktualizacja-testowa.md)
+
 ### Lokalna ścieżka klienta
 
 Po wejściu z ważnego linku klient akceptuje regulamin, robi osiem ujęć, może wrócić do przerwanej sprawy i zastąpić wybrane zdjęcie. Po zakończeniu widzi potwierdzenie. Lokalne pliki JPEG są zapisane jako prywatne dane SQLite i dostępne przez API po sprawdzeniu linku oraz stanu sprawy. Opcja transakcji `IMMEDIATE` w SQLite i blokada rekordu na bazach obsługujących `SELECT FOR UPDATE` serializują zapis ujęcia i zakończenie. Tę ścieżkę należy odebrać przez HTTPS z PostgreSQL na Rocky Linux.

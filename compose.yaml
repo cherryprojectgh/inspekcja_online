@@ -1,5 +1,5 @@
 x-django: &django
-  image: inspekcja-online-test
+  image: ${INSPECTION_IMAGE:-inspekcja-online-test}
   build: .
   environment:
     DJANGO_DEBUG: "0"
