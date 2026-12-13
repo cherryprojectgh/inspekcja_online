@@ -25,6 +25,10 @@ Szacunek 24–27 godzin zakłada pięć godzinnych wieczorów i 3–4 godziny ł
 3. Utworzyć schemat PostgreSQL za pomocą migracji Django. Zacząć od dwóch fikcyjnych spraw i opcji przygotowania wygasłego terminu. Przygotować instrukcję lokalnego uruchomienia, wzór konfiguracji bez wartości sekretów i jedno polecenie do testów. Próbę aparatu można wykonać przed konfiguracją bazy.
 4. Przygotować w Rocky Linux usługę Django z serwerem WSGI, obsługą plików statycznych i ustawieniami HTTPS. Sprawdzić stan tunelu i dodać trasę do usługi testowej. Po wdrożeniu zweryfikować logowanie pracownika, transakcje, zapis i odczyt fikcyjnej sprawy i zdjęcia w PostgreSQL oraz odmowę odczytu zdjęcia bez właściwych uprawnień.
 
+Ekran logowania pracownika ma białą kartę formularza po lewej i ilustrację zdalnej inspekcji po prawej. Na telefonie układ pokazuje kartę logowania, z pomocą pod formularzem i oznaczeniem środowiska testowego w stopce.
+
+Wspólny arkusz stylów stosuje lawendowo-różowy gradient z logowania na podstronach panelu pracownika i ścieżki klienta.
+
 ## F01 — link, termin i regulamin
 
 Użyć losowego tokenu linku wygenerowanego kryptograficznie. Token umieścić we fragmencie adresu po znaku `#`, a jego skrót zapisać przy sprawie. Kod aplikacji przesyła token w nagłówku autoryzacji do własnego API, nie w ścieżce ani parametrach żądania. Link pozostaje użyteczny po ponownym otwarciu. Nie logować nagłówków żądania, treści zdjęć, pełnych linków ani sekretów. Dla stron inspekcji ustawić `Referrer-Policy: no-referrer`.
@@ -124,7 +128,7 @@ Przełącznik rodzaju daty przesuwa podświetlenie do wybranej opcji i respektuj
 
 W nagłówku pokazano etykietę „Zalogowany:” z loginem i oznaczenie ustawień obok wylogowania.
 
-Nagłówek panelu korzysta z tej samej białej karty z obrysem i zaokrąglonymi narożnikami co lista inspekcji. W nagłówku znajduje się zatwierdzone logo „Auto w kadrze” z nazwą „Inspekcja online”. Rozmiar znaku i nazwy dopasowano do szerokości ekranu. Znak jest też ikoną karty przeglądarki.
+Nagłówek panelu korzysta z tej samej białej karty z obrysem i zaokrąglonymi narożnikami co lista inspekcji. W nagłówku znajduje się zatwierdzone logo „Auto w kadrze” z nazwą „Inspekcja online”. Rozmiar znaku i nazwy dopasowano do szerokości ekranu. Ikona karty przeglądarki pokazuje znak na białym tle.
 
 Zmniejszono wysokość karty „Inspekcje w liczbach” przez skrócenie wykresu słupkowego i odstępów między grupami danych.
 

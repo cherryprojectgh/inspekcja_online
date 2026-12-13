@@ -24,6 +24,7 @@ if (passwordToggle) {
   passwordToggle.addEventListener("click", () => {
     const reveal = password.type === "password";
     password.type = reveal ? "text" : "password";
+    passwordToggle.textContent = reveal ? "Ukryj" : "Pokaż";
     passwordToggle.setAttribute("aria-label", reveal ? "Ukryj hasło" : "Pokaż hasło");
   });
 }

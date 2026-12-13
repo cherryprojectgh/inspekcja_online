@@ -26,6 +26,10 @@ Kolejność budowy i harmonogram opisuje [plan techniczny](docs/plan.md). Odbió
 
 ## Lokalna demonstracja panelu pracownika
 
+Ekran logowania pracownika łączy białą kartę formularza z ilustracją pojazdu, telefonu i dokumentu na lawendowo-różowym tle. Na telefonie widoczne są logo, formularz, pomoc w razie problemów z dostępem i oznaczenie środowiska testowego.
+
+Lawendowo-różowy gradient z logowania jest wspólnym tłem panelu pracownika i ścieżki inspekcji klienta.
+
 Szczegóły inspekcji pokazują zapisane zdjęcia klienta w kolejności ujęć. Kliknięcie zdjęcia otwiera je w pełnym rozmiarze. Odczyt galerii wymaga zalogowanego konta pracownika.
 
 Przycisk „Usuń inspekcję” w szczegółach sprawy prowadzi do osobnego ekranu potwierdzenia. Potwierdzenie trwale usuwa sprawę, jej zdjęcia i rejestr zapisów. Link klienta wygasa w chwili usunięcia sprawy.
@@ -34,7 +38,7 @@ Lista inspekcji zaczyna się od wyszukiwarki. Licznik wyświetlanych spraw jest 
 
 W filtrze rodzaju daty białe pole przesuwa się między „Utworzenie” i „Zamknięcie”. Przy systemowej preferencji ograniczenia ruchu wybór zmienia się bez przesuwania.
 
-Biała karta nagłówka panelu pokazuje logo „Inspekcja online” ze znakiem w polu 48 px na szerokim ekranie i 40 px na wąskim. Ten sam znak jest ikoną karty przeglądarki.
+Biała karta nagłówka panelu pokazuje logo „Inspekcja online” ze znakiem w polu 48 px na szerokim ekranie i 40 px na wąskim. Ikona karty przeglądarki pokazuje ten sam znak na białym tle.
 
 Nagłówek pokazuje login po etykiecie „Zalogowany:”. Zębatka obok przycisku „Wyloguj się” jest oznaczeniem ustawień platformy.
 
