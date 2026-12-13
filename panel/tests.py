@@ -41,6 +41,46 @@ class PanelTests(TestCase):
         self.assertRedirects(self.client.post(reverse("logout")), login)
         self.assertRedirects(self.client.get(dashboard), f"{login}?next={dashboard}")
 
+    def test_only_administrators_can_add_panel_accounts(self):
+        users = get_user_model().objects
+        admin = users.create_superuser("administrator-test", password="Admin-test-only!1")
+        accounts = reverse("account_admin:auth_user_changelist")
+        add_account = reverse("account_admin:auth_user_add")
+        admin_login = reverse("account_admin:login")
+        dashboard = reverse("dashboard")
+        password = "New-operator-test-only!1"
+        account = {
+            "username": "new-operator-test",
+            "usable_password": "true",
+            "password1": password,
+            "password2": password,
+            "is_staff": "on",
+        }
+
+        self.assertRedirects(self.client.get(accounts), f"{admin_login}?next={accounts}")
+        self.client.force_login(self.operator)
+        self.assertNotContains(self.client.get(dashboard), accounts)
+        self.assertRedirects(self.client.post(add_account, account), f"{admin_login}?next={add_account}")
+        self.assertFalse(users.filter(username=account["username"]).exists())
+        self.client.logout()
+        self.assertContains(self.client.post(admin_login, {
+            "username": self.operator.username, "password": "Panel-test-only!1",
+        }), "Zaloguj się kontem administratora.")
+
+        self.client.force_login(admin)
+        self.assertContains(self.client.get(dashboard), accounts)
+        form = self.client.get(add_account).context["adminform"].form
+        self.assertTrue(form["is_staff"].value())
+        response = self.client.post(add_account, account)
+        operator = users.get(username=account["username"])
+        self.assertRedirects(response, reverse("account_admin:auth_user_change", args=[operator.pk]))
+        self.assertTrue(operator.is_staff)
+        self.assertFalse(operator.is_superuser)
+        self.client.logout()
+        self.assertRedirects(self.client.post(reverse("login"), {
+            "username": operator.username, "password": password,
+        }), dashboard)
+
     def test_dashboard_filters_and_local_creation(self):
         self.client.force_login(self.operator)
         dashboard = reverse("dashboard")

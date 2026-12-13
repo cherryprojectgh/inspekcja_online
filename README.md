@@ -42,7 +42,9 @@ W filtrze rodzaju daty białe pole przesuwa się między „Utworzenie” i „Z
 
 Biała karta nagłówka panelu pokazuje logo „Inspekcja online” ze znakiem w polu 48 px na szerokim ekranie i 40 px na wąskim. Ikona karty przeglądarki pokazuje ten sam znak na białym tle.
 
-Nagłówek pokazuje login po etykiecie „Zalogowany:”. Zębatka obok przycisku „Wyloguj się” jest oznaczeniem ustawień platformy.
+Nagłówek pokazuje login po etykiecie „Zalogowany:”. Administrator widzi obok przycisku „Wyloguj się” odnośnik „Użytkownicy” do panelu administracyjnego Django.
+
+W sekcji „Użytkownicy” wybierz „Dodaj użytkownika”, wpisz login i hasło, zostaw zaznaczoną opcję „Dostęp do panelu pracownika” i zapisz konto. Dostęp do zarządzania kontami mają aktywni administratorzy Django.
 
 Panel pokazuje cztery statusy: „Nowa”, „W trakcie”, „Link wygasł” i „Wykonana”. Migracja Django przypisuje status „Wykonana” także wcześniej zakończonym inspekcjom.
 

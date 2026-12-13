@@ -3,10 +3,12 @@ from django.urls import path
 from django.views.generic import RedirectView
 
 from . import participant, views
+from .admin import accounts_admin
 
 
 urlpatterns = [
     path("", RedirectView.as_view(pattern_name="dashboard")),
+    path("admin/", accounts_admin.urls),
     path("panel/logowanie/", views.OperatorLogin.as_view(), name="login"),
     path("panel/wyloguj/", LogoutView.as_view(), name="logout"),
     path("panel/", views.dashboard, name="dashboard"),

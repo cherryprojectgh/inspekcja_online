@@ -128,7 +128,7 @@ Nad listą inspekcji wyszukiwarka jest pierwszym elementem, a licznik wyników z
 
 Przełącznik rodzaju daty przesuwa podświetlenie do wybranej opcji i respektuje preferencję ograniczenia ruchu.
 
-W nagłówku pokazano etykietę „Zalogowany:” z loginem i oznaczenie ustawień obok wylogowania.
+W nagłówku pokazano etykietę „Zalogowany:” z loginem. Administrator zarządza kontami przez odnośnik „Użytkownicy” do panelu administracyjnego Django. Formularz dodawania ma domyślnie zaznaczony dostęp do panelu pracownika.
 
 Nagłówek panelu korzysta z tej samej białej karty z obrysem i zaokrąglonymi narożnikami co lista inspekcji. W nagłówku znajduje się zatwierdzone logo „Auto w kadrze” z nazwą „Inspekcja online”. Rozmiar znaku i nazwy dopasowano do szerokości ekranu. Ikona karty przeglądarki pokazuje znak na białym tle.
 

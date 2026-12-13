@@ -28,6 +28,7 @@ CSRF_COOKIE_SECURE = not DEBUG
 
 ROOT_URLCONF = "panel.urls"
 INSTALLED_APPS = [
+    "django.contrib.admin.apps.SimpleAdminConfig",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
