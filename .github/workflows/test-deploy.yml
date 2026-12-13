@@ -35,7 +35,7 @@ jobs:
       contents: read
       packages: write
     env:
-      IMAGE: ghcr.io/cherryprojectgh/inspekcja_online
+      IMAGE: ghcr.io/cherryprojectgh/inspekcja-online-test
     steps:
       - uses: actions/checkout@v6
         with:

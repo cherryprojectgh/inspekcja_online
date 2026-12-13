@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repository=ghcr.io/cherryprojectgh/inspekcja_online
+repository=ghcr.io/cherryprojectgh/inspekcja-online-test
 channel="$repository:test"
 rollback_image=inspekcja-online-test:rollback
 rejected_file="${STATE_DIRECTORY:?Uruchom aktualizację przez usługę systemd}/rejected-image"
