@@ -251,7 +251,7 @@ label { display: block; font-size: .88rem; font-weight: 700; margin-bottom: 7px;
   border-radius: 15px;
   background: var(--surface);
 }
-.cases { padding: 24px 28px 12px; }
+.cases { padding: 24px 28px 12px; container: inspection-list / inline-size; }
 .card-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .stats h2 { font-size: 1.35rem; }
 .result-count { color: var(--muted); white-space: nowrap; font-size: .8rem; }
@@ -317,6 +317,7 @@ tbody tr:last-child > * { border-bottom: 0; }
 tbody th { font-weight: 800; width: 29%; overflow-wrap: anywhere; }
 td.photos, td time { white-space: nowrap; }
 td.photos { color: var(--muted); }
+.mobile-photos-label { display: none; }
 .photos strong { color: var(--ink); font-weight: 800; }
 td small, th small { display: block; color: var(--muted); font-weight: 400; font-size: .76rem; line-height: 1.5; }
 .status { display: inline-block; background: var(--soft); color: var(--heading); border-radius: 5px; padding: 4px 7px; font-size: .76rem; font-weight: 600; }
@@ -517,4 +518,34 @@ td small, th small { display: block; color: var(--muted); font-weight: 400; font
   .account { flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 100%; margin-inline-start: auto; }
   .search-row { gap: 6px; }
   .search-row button { padding-inline: 13px; }
+}
+
+@container inspection-list (max-width: 505px) {
+  .table-wrap { overflow: visible; }
+  .table-wrap table, .table-wrap tbody { display: block; min-width: 0; }
+  .table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table-wrap tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "policy status" "policy photos" "created end";
+    gap: 4px 12px;
+    align-items: start;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--outline);
+  }
+  .table-wrap tbody tr:last-child { border-bottom: 0; }
+  .table-wrap tbody tr > * { min-width: 0; padding: 0; border: 0; }
+  .table-wrap tbody th { grid-area: policy; width: auto; }
+  .table-wrap .inspection-status { grid-area: status; justify-self: end; }
+  .table-wrap .photos { grid-area: photos; justify-self: end; font-size: .76rem; }
+  .mobile-photos-label { display: inline; }
+  .table-wrap .inspection-created { grid-area: created; margin-top: 6px; }
+  .table-wrap .inspection-end { grid-area: end; margin-top: 6px; }
 }

@@ -36,6 +36,8 @@ Przycisk „Usuń inspekcję” w szczegółach sprawy prowadzi do osobnego ekra
 
 Lista inspekcji zaczyna się od wyszukiwarki. Licznik wyświetlanych spraw jest po prawej stronie filtrów statusu.
 
+Na telefonie każdy wpis pokazuje datę utworzenia oraz termin ważności lub datę wykonania obok siebie, pod danymi sprawy, bez przewijania w bok.
+
 W filtrze rodzaju daty białe pole przesuwa się między „Utworzenie” i „Zamknięcie”. Przy systemowej preferencji ograniczenia ruchu wybór zmienia się bez przesuwania.
 
 Biała karta nagłówka panelu pokazuje logo „Inspekcja online” ze znakiem w polu 48 px na szerokim ekranie i 40 px na wąskim. Ikona karty przeglądarki pokazuje ten sam znak na białym tle.

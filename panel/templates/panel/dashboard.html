@@ -41,16 +41,24 @@
     </div>
     {% if inspections %}
       <div class="table-wrap" role="region" aria-label="Lista inspekcji" tabindex="0">
-        <table>
-          <thead><tr><th scope="col">Polisa / pojazd</th><th scope="col">Zdjęcia</th><th scope="col">Status</th><th scope="col">Data utworzenia</th><th scope="col">Zamknięcie / wygaśnięcie</th></tr></thead>
-          <tbody>
+        <table role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Polisa / pojazd</th>
+              <th scope="col" role="columnheader">Zdjęcia</th>
+              <th scope="col" role="columnheader">Status</th>
+              <th scope="col" role="columnheader">Data utworzenia</th>
+              <th scope="col" role="columnheader">Zamknięcie / wygaśnięcie</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
             {% for row in inspections %}
-              <tr>
-                <th scope="row"><a href="{% url 'inspection_detail' row.pk %}">{{ row.policy }}</a><small>{{ row.vehicle }} · {{ row.registration }}</small></th>
-                <td class="photos"><strong>{{ row.photos }}</strong>/8</td>
-                <td><span class="status status--{{ row.current_status }}">{{ row.status_label }}</span></td>
-                <td><time datetime="{{ row.created_at|date:'c' }}">{{ row.created_at|date:"d.m.Y" }}</time><small>Utworzenie sprawy</small></td>
-                <td><time datetime="{{ row.end_at|date:'c' }}">{{ row.end_at|date:"d.m.Y" }}</time><small>{% if row.closed_at %}Wykonanie inspekcji{% else %}Termin ważności{% endif %}</small></td>
+              <tr role="row">
+                <th scope="row" role="rowheader"><a href="{% url 'inspection_detail' row.pk %}">{{ row.policy }}</a><small>{{ row.vehicle }} · {{ row.registration }}</small></th>
+                <td class="photos" role="cell"><span class="mobile-photos-label" aria-hidden="true">Zdjęcia </span><strong>{{ row.photos }}</strong>/8</td>
+                <td class="inspection-status" role="cell"><span class="status status--{{ row.current_status }}">{{ row.status_label }}</span></td>
+                <td class="inspection-created" role="cell"><time datetime="{{ row.created_at|date:'c' }}">{{ row.created_at|date:"d.m.Y" }}</time><small>Utworzenie sprawy</small></td>
+                <td class="inspection-end" role="cell"><time datetime="{{ row.end_at|date:'c' }}">{{ row.end_at|date:"d.m.Y" }}</time><small>{% if row.closed_at %}Wykonanie inspekcji{% else %}Termin ważności{% endif %}</small></td>
               </tr>
             {% endfor %}
           </tbody>
